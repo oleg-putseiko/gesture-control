@@ -1,0 +1,20 @@
+{
+  "scripts": {
+    "cleanup": "chmod +x ./scripts/* && bash ./scripts/cleanup.sh",
+    "setup": "chmod +x ./scripts/* && bash ./scripts/setup.sh",
+    "plugin:new": "hygen plugin new",
+    "deps:audit": "npm audit --recursive --all"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "husky": "^9.1.7",
+    "hygen": "^6.2.11",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.8.1",
+    "prettier-plugin-sh": "^0.18.0"
+  },
+  "volta": {
+    "node": "24.14.1"
+  }
+}
