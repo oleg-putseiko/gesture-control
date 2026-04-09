@@ -9,6 +9,7 @@
     "isort",
     "landmarker",
     "MCPS",
+    "mediapipe",
     "playerctl",
     "pyautogui",
     "pycache",
