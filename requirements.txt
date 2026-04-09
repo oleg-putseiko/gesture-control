@@ -22,6 +22,7 @@ pyobjc-framework-CoreText==12.0
 pyobjc-framework-Quartz==12.0
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
+python-dotenv==1.2.1
 six==1.17.0
 sounddevice==0.5.5
 zipp==3.23.0

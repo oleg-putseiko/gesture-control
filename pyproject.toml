@@ -16,7 +16,6 @@ select = [
     "I",
     "W",
 ]
-ignore = [E501]
 
 [tool.ruff.lint.isort]
 force-single-line = false
