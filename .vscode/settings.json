@@ -1,12 +1,18 @@
 {
   "cSpell.words": [
+    "CLSCTX",
     "cooldown",
+    "dotenv",
     "hygen",
     "imshow",
     "isort",
     "landmarker",
     "MCPS",
+    "playerctl",
+    "pyautogui",
     "pycache",
+    "pycaw",
+    "pynput",
     "SRGB",
     "venv"
   ]
