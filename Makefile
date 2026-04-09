@@ -1,4 +1,4 @@
-.PHONY: cleanup setup
+.PHONY: cleanup setup start
 
 cleanup:
 	@chmod +x ./scripts/cleanup.sh
@@ -7,3 +7,7 @@ cleanup:
 setup:
 	@chmod +x ./scripts/*.sh
 	@bash ./scripts/setup.sh
+
+start:
+	@chmod +x ./scripts/*.sh
+	@bash ./scripts/start.sh
