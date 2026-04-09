@@ -14,7 +14,8 @@ CONDITIONS = [
 ]
 
 # Uncomment and modify if an individual cooldown is needed (0 for continuous actions)
-# COOLDOWN = 0.8 
+# COOLDOWN = 0.8
+
 
 def execute(hands, context, settings, frame):
     # TODO: Add gesture execution logic here
