@@ -39,7 +39,7 @@ venv
 *.pem
 
 # --- AI Models ---
-models/
+models/*
 
 # --- Global Inclusions ---
 !**/.gitkeep
