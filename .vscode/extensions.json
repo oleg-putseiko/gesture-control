@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "charliermarsh.ruff",
+    "formulahendry.code-runner",
+    "streetsidesoftware.code-spell-checker",
+    "ms-python.python"
+  ]
+}

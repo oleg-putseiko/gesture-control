@@ -1,1 +1,1 @@
-# video-tracking
+# hand-tracker

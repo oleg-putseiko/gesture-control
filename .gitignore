@@ -1,0 +1,27 @@
+# --- Global Artifacts ---
+build/
+dist/
+coverage/
+.cache/
+__pycache__
+
+# --- OS & Editors ---
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- Env & Config ---
+.env*
+!.env.example
+venv
+*.pem
+
+# --- Global Inclusions ---
+!**/.gitkeep
