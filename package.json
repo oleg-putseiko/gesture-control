@@ -2,8 +2,10 @@
   "scripts": {
     "cleanup": "chmod +x ./scripts/* && bash ./scripts/cleanup.sh",
     "setup": "chmod +x ./scripts/* && bash ./scripts/setup.sh",
+    "format": "prettier -c .",
+    "format:fix": "prettier -w .",
     "plugin:new": "hygen plugin new",
-    "deps:audit": "npm audit --recursive --all"
+    "deps:audit": "npm audit --all"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
