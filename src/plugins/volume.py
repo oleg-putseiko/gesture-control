@@ -14,7 +14,7 @@ COOLDOWN = 0
 CONDITIONS = [
     {
         'left_hand': {'posture': 'FIST'},
-        'right_hand': {'posture': 'VOLUME_CONTROL'},
+        'right_hand': {'posture': 'L_SHAPE'},
     }
 ]
 
