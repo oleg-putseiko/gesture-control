@@ -69,7 +69,6 @@ The core configuration of your plugin. It replaces legacy individual variables.
 
 ```python
 MANIFEST = {
-
     'name': 'Arrow Left',
     'description': 'Presses the left arrow key.',
     'enabled': True,

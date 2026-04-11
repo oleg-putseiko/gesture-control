@@ -1,20 +1,31 @@
 ---
-to: src/plugins/<%= filename.replace(/\.py$/, '') %>.py
+to: plugins/<%= filename.replace(/\.py$/, '') %>.py
 ---
 """
-Name: <%= plugin_name || 'Unnamed Gesture' %>
-Description: <%= description || 'No description provided.' %>
-
 Detailed Plugin API description can be found in plugins/README.md
 """
 
-CONDITIONS = [
-    # TODO: Describe gesture conditions. For example:
-    # {'left_hand': {'posture': 'FIST'}, 'right_hand': {'posture': 'SWIPE_RIGHT'}}
-]
+MANIFEST = {
+    'name': '<%= plugin_name || "Unnamed Gesture" %>',
+    'description': '<%= description || "No description provided." %>',
+    'enabled': True,
+    # 'cooldown': 0.8, # Optional. Uncomment to override the global timer. Set to 0 to trigger every frame.
+    'conditions': [
+        # TODO: Add gesture conditions here. For example:
+        # {
+        #     'left_hand': {'posture': 'FIST'},
+        #     'right_hand': {'posture': 'SWIPE_RIGHT'}
+        # }
+    ],
+}
 
-# Uncomment and modify if an individual cooldown is needed (0 for continuous actions)
-# COOLDOWN = 0.8
+
+# def init(context):
+#     """
+#     Optional hook. Called exactly once when the plugin is loaded.
+#     Use this for heavy imports or initializing external APIs (e.g., audio drivers).
+#     """
+#     pass
 
 
 def execute(hands, context, settings, frame):
