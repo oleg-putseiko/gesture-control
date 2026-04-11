@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PLUGINS_DIR="src/plugins"
+PLUGINS_DIR="plugins"
 
 GRAY='\033[90m'
 NC='\033[0m'

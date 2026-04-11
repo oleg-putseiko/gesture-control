@@ -1,5 +1,5 @@
 """
-Detailed Plugin API description can be found in src/plugins/README.md
+Detailed Plugin API description can be found in plugins/README.md
 """
 
 import cv2

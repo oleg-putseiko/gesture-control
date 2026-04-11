@@ -72,7 +72,7 @@ To quickly scaffold a new plugin with the correct API structure, run the followi
 npm run plugin:new
 ```
 
-_For detailed information on writing logic and configuring the Plugin API, please refer to the [Plugins Documentation](src/plugins/README.md)._
+_For detailed information on writing logic and configuring the Plugin API, please refer to the [Plugins Documentation](plugins/README.md)._
 
 ### Engine Features:
 

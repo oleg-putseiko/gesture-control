@@ -6,7 +6,8 @@ from utils.logger import Logger
 
 
 class PluginRegistry:
-    def __init__(self, plugins_dir='src/plugins', default_cooldown=0.8):
+    def __init__(self, context, plugins_dir='plugins', default_cooldown=0.8):
+        self.context = context
         self.plugins_dir = plugins_dir
         self.default_cooldown = default_cooldown
         self.plugins = self._load()
@@ -113,8 +114,17 @@ class PluginRegistry:
                     if not conditions or not isinstance(conditions, list) or len(conditions) == 0:
                         continue
 
+                    name = manifest.get('name', filename)
+
+                    if hasattr(module, 'init'):
+                        try:
+                            module.init(self.context)
+                        except Exception as e:
+                            Logger.error(f'Error initializing plugin {name}: {e}')
+                            continue
+
                     plugin = {
-                        'name': manifest.get('name', filename),
+                        'name': name,
                         'cooldown': manifest.get('cooldown', self.default_cooldown),
                         'conditions': conditions,
                         'execute': module.execute,

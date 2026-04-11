@@ -1,12 +1,10 @@
 """
-Detailed Plugin API description can be found in src/plugins/README.md
+Detailed Plugin API description can be found in plugins/README.md
 """
 
 import subprocess
 
 import pyautogui
-
-from utils.system import OS
 
 MANIFEST = {
     'name': 'System Swipe Up',
@@ -26,7 +24,7 @@ MANIFEST = {
 
 
 def execute(hands, context, settings, frame):
-    if OS == 'Darwin':
+    if context['os'] == 'Darwin':
         subprocess.run(['osascript', '-e', 'tell application "System Events" to key code 121'])
     else:
         pyautogui.press('pagedown')

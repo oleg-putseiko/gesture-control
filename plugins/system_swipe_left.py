@@ -1,12 +1,10 @@
 """
-Detailed Plugin API description can be found in src/plugins/README.md
+Detailed Plugin API description can be found in plugins/README.md
 """
 
 import subprocess
 
 import pyautogui
-
-from utils.system import OS
 
 MANIFEST = {
     'name': 'System Swipe Left',
@@ -22,9 +20,11 @@ MANIFEST = {
 
 
 def execute(hands, context, settings, frame):
-    if OS == 'Darwin':
+    os = context['os']
+
+    if os == 'Darwin':
         subprocess.run(['osascript', '-e', 'tell application "System Events" to key code 124 using control down'])
-    elif OS == 'Windows':
+    elif os == 'Windows':
         pyautogui.hotkey('win', 'ctrl', 'right')
-    elif OS == 'Linux':
+    elif os == 'Linux':
         pyautogui.hotkey('ctrl', 'alt', 'right')

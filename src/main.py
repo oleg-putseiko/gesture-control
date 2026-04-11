@@ -4,7 +4,9 @@ from dotenv import load_dotenv
 from plugin_registry import PluginRegistry
 from tracker import HandTracker
 from utils.env import Env
+from utils.logger import Logger
 from utils.posture import Posture
+from utils.system import OS
 
 load_dotenv()
 
@@ -16,12 +18,15 @@ DEFAULT_COOLDOWN = Env.float('DEFAULT_COOLDOWN_TIME', 0.8)
 
 
 def main():
-    tracker = HandTracker()
-    registry = PluginRegistry(default_cooldown=DEFAULT_COOLDOWN)
 
     context = {
         'last_volume': 0,
+        'os': OS,
+        'logger': Logger,
     }
+
+    tracker = HandTracker()
+    registry = PluginRegistry(context=context, default_cooldown=DEFAULT_COOLDOWN)
 
     hands = {
         'left': {

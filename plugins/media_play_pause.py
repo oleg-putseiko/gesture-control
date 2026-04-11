@@ -1,15 +1,8 @@
 """
-Detailed Plugin API description can be found in src/plugins/README.md
+Detailed Plugin API description can be found in plugins/README.md
 """
 
 import subprocess
-
-from utils.system import OS
-
-if OS != 'Linux':
-    from pynput.keyboard import Controller, Key
-
-    keyboard = Controller()
 
 MANIFEST = {
     'name': 'Media Play/Pause',
@@ -23,12 +16,28 @@ MANIFEST = {
     ],
 }
 
+keyboard = None
+Key = None
+
+
+def init(context):
+    global keyboard, Key
+    if context['os'] != 'Linux':
+        from pynput.keyboard import Controller
+        from pynput.keyboard import Key as PynputKey
+
+        keyboard = Controller()
+        Key = PynputKey
+
 
 def execute(hands, context, settings, frame):
-    if OS == 'Linux':
+    os = context['os']
+    logger = context['logger']
+
+    if os == 'Linux':
         try:
             subprocess.run(['playerctl', 'play-pause'], check=False)
         except FileNotFoundError:
-            print('Error: playerctl is not installed. Please install it to enable media controls.')
+            logger.error("'playerctl' is not installed. Please install it to enable media controls.")
     else:
         keyboard.tap(Key.media_play_pause)
