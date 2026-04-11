@@ -40,18 +40,18 @@ class HandRenderer:
                 int(landmarks[start_idx].y * h),
             )
             end_px = (int(landmarks[end_idx].x * w), int(landmarks[end_idx].y * h))
-            cv2.line(overlay, start_px, end_px, (255, 255, 255), 2)
+            cv2.line(overlay, start_px, end_px, (255, 255, 255), 1)
 
         thumb_px = (int(landmarks[4].x * w), int(landmarks[4].y * h))
         for tip_idx in TIPS[1:]:
             tip_px = (int(landmarks[tip_idx].x * w), int(landmarks[tip_idx].y * h))
-            cv2.line(overlay, thumb_px, tip_px, (0, 255, 255), 1)
+            cv2.line(overlay, thumb_px, tip_px, (255, 255, 255), 1)
 
         cv2.addWeighted(overlay, 0.4, image, 0.6, 0, image)
 
         for landmark in landmarks:
             px = (int(landmark.x * w), int(landmark.y * h))
-            cv2.circle(image, px, 6, (255, 255, 255), cv2.FILLED)
+            cv2.circle(image, px, 5, (255, 255, 255), cv2.FILLED)
 
     def draw_wrist_name(self, image, wrist, hand_side, w, h):
         text_x = int(wrist.x * w) - 20

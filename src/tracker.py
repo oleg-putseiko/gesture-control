@@ -69,6 +69,7 @@ class HandTracker:
                     'movement': self.state_detector.detect_movement(landmarks, hand_side, hand_size),
                     'thumb_distances': distances,
                     'hand_size': hand_size,
+                    'landmarks': landmarks,
                 }
 
                 state['joined_fingers'] = self.state_detector.detect_joined_fingers(

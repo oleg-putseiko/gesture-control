@@ -15,8 +15,14 @@ CONDITIONS = [
     {
         'left_hand': {'forbidden_posture': 'FIST'},
         'right_hand': {'posture': 'SWIPE_UP'},
-    }
+    },
+    {
+        'left_hand': {'posture': 'SWIPE_UP'},
+        'right_hand': {'forbidden_posture': 'FIST'},
+    },
 ]
+
+print(OS)
 
 
 def execute(hands, context, settings, frame):

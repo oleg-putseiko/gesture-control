@@ -29,7 +29,7 @@ def get_posture(state):
         return 'FIST'
 
     if len(ext) == 2 and 'THUMB' in ext and 'INDEX' in ext:
-        return 'VOLUME_CONTROL'
+        return 'L_SHAPE'
 
     if len(ext) >= 3 and not pinch:
         if mov == 'LEFT':
@@ -79,7 +79,9 @@ def match_condition(condition, hands):
         hand = hands[side]
 
         if not hand['state']:
-            return False
+            if 'posture' in cond or 'last_posture' in cond:
+                return False
+            continue
 
         if 'posture' in cond and cond['posture'] != hand['posture']:
             return False
@@ -164,9 +166,8 @@ def main():
         },
     }
 
-    window_name = 'macOS Gesture Control'
-    cv2.namedWindow(window_name)
-    cv2.setWindowProperty(window_name, cv2.WND_PROP_TOPMOST, 1)
+    cv2.namedWindow(WINDOW_NAME)
+    cv2.setWindowProperty(WINDOW_NAME, cv2.WND_PROP_TOPMOST, 1)
 
     while True:
         frame, states = tracker.process_next_frame()
@@ -190,8 +191,8 @@ def main():
             if posture is not None:
                 hands[side]['last_posture'] = posture
 
-        small_frame = cv2.resize(frame, (0, 0), fx=0.2, fy=0.2)
-        cv2.imshow(window_name, small_frame)
+        scaled_frame = cv2.resize(frame, (0, 0), fx=WINDOW_SCALE, fy=WINDOW_SCALE)
+        cv2.imshow(WINDOW_NAME, scaled_frame)
 
         if cv2.waitKey(5) & 0xFF == ord('q'):
             break
