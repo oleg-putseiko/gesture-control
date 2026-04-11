@@ -2,6 +2,17 @@
 
 This directory contains gesture plugins. The main engine automatically loads all `.py` files from here.
 
+## 📑 Table of Contents
+
+- [🧩 Included Base Plugins](#-included-base-plugins)
+- [🛠 CLI Tools](#-cli-tools)
+  - [List Active Plugins](#list-active-plugins)
+  - [Generate a New Plugin](#generate-a-new-plugin)
+- [⚙️ Plugin API](#️-plugin-api)
+  - [MANIFEST](#manifest-dict)
+  - [init()](#initcontext--optional-hook)
+  - [execute()](#executehands-context-settings-frame)
+
 ## 🧩 Included Base Plugins
 
 The system comes with a set of pre-configured basic plugins.
