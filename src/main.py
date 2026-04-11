@@ -4,7 +4,6 @@ import time
 
 import cv2
 from dotenv import load_dotenv
-from pynput.keyboard import Controller
 
 from tracker import HandTracker
 from utils.env import Env
@@ -16,8 +15,6 @@ WINDOW_SCALE = Env.float('WINDOW_SCALE', 0.5)
 
 HAND_SIDES = ['left', 'right']
 DEFAULT_COOLDOWN = Env.float('DEFAULT_COOLDOWN_TIME', 0.8)
-
-keyboard = Controller()
 
 
 def get_posture(state):
@@ -60,12 +57,21 @@ def load_plugins(dirname='src/plugins'):
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
 
-            if hasattr(module, 'CONDITIONS') and hasattr(module, 'execute'):
+            if hasattr(module, 'MANIFEST') and hasattr(module, 'execute'):
+                manifest = module.MANIFEST
+
+                if not manifest.get('enabled', True):
+                    continue
+
+                conditions = manifest.get('conditions', [])
+                if not conditions or not isinstance(conditions, list) or len(conditions) == 0:
+                    continue
+
                 plugin = {
                     'name': filename,
-                    'conditions': module.CONDITIONS,
+                    'conditions': conditions,
+                    'cooldown': manifest.get('cooldown', DEFAULT_COOLDOWN),
                     'execute': module.execute,
-                    'cooldown': getattr(module, 'COOLDOWN', None),
                 }
                 plugins.append(plugin)
 
@@ -101,7 +107,7 @@ def execute_action(hands, context, settings, frame):
     sides_to_cooldown = set()
 
     for plugin in settings['plugins']:
-        cooldown = plugin['cooldown'] if plugin['cooldown'] is not None else settings['cooldown']
+        cooldown = plugin['cooldown']
         should_cooldown = cooldown is not None and cooldown > 0
 
         for condition in plugin['conditions']:

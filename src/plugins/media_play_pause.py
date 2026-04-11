@@ -14,12 +14,15 @@ if OS != 'Linux':
 
     keyboard = Controller()
 
-CONDITIONS = [
-    {
-        'left_hand': {'posture': 'FIST'},
-        'right_hand': {'posture': 'FIST', 'last_posture': 'PALM'},
-    }
-]
+MANIFEST = {
+    'enabled': True,
+    'conditions': [
+        {
+            'left_hand': {'posture': 'FIST'},
+            'right_hand': {'posture': 'FIST', 'last_posture': 'PALM'},
+        }
+    ],
+}
 
 
 def execute(hands, context, settings, frame):

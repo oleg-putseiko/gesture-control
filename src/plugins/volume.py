@@ -9,20 +9,22 @@ import subprocess
 
 from utils.system import OS
 
-COOLDOWN = 0
-
-CONDITIONS = [
-    {
-        'left_hand': {'posture': 'FIST'},
-        'right_hand': {'posture': 'L_SHAPE'},
-    }
-]
-
 if OS == 'Windows':
     from ctypes import POINTER, cast
 
     from comtypes import CLSCTX_ALL
     from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
+
+MANIFEST = {
+    'enabled': True,
+    'cooldown': 0,
+    'conditions': [
+        {
+            'left_hand': {'posture': 'FIST'},
+            'right_hand': {'posture': 'L_SHAPE'},
+        }
+    ],
+}
 
 
 def execute(hands, context, settings, frame):

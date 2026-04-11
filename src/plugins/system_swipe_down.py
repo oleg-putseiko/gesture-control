@@ -11,16 +11,19 @@ import pyautogui
 
 from utils.system import OS
 
-CONDITIONS = [
-    {
-        'left': {'forbidden_posture': 'FIST'},
-        'right': {'posture': 'SWIPE_DOWN'},
-    },
-    {
-        'left': {'posture': 'SWIPE_DOWN'},
-        'right': {'forbidden_posture': 'FIST'},
-    },
-]
+MANIFEST = {
+    'enabled': True,
+    'conditions': [
+        {
+            'left': {'forbidden_posture': 'FIST'},
+            'right': {'posture': 'SWIPE_DOWN'},
+        },
+        {
+            'left': {'posture': 'SWIPE_DOWN'},
+            'right': {'forbidden_posture': 'FIST'},
+        },
+    ],
+}
 
 
 def execute(hands, context, settings, frame):
