@@ -15,6 +15,8 @@ if OS != 'Linux':
     keyboard = Controller()
 
 MANIFEST = {
+    'name': 'Media Play/Pause',
+    'description': 'Toggles media playback between play and pause.',
     'enabled': True,
     'conditions': [
         {

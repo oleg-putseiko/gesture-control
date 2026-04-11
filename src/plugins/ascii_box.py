@@ -9,6 +9,8 @@ import cv2
 import numpy as np
 
 MANIFEST = {
+    'name': 'ASCII Box',
+    'description': 'Projects a desaturated ASCII filter with a dynamic bloom effect inside the resulting polygon.',
     'enabled': True,
     'cooldown': 0,
     'conditions': [

@@ -12,6 +12,8 @@ import pyautogui
 from utils.system import OS
 
 MANIFEST = {
+    'name': 'System Swipe Left',
+    'description': 'Triggers a leftward system action.',
     'enabled': True,
     'conditions': [
         {

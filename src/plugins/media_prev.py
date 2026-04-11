@@ -15,6 +15,8 @@ if OS != 'Linux':
     keyboard = Controller()
 
 MANIFEST = {
+    'name': 'Media Previous',
+    'description': 'Returns to the previous media.',
     'enabled': True,
     'conditions': [
         {

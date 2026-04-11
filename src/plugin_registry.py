@@ -88,6 +88,7 @@ class PluginRegistry:
 
     def _load(self):
         plugins = []
+        total_found = 0
 
         if not os.path.exists(self.plugins_dir):
             os.makedirs(self.plugins_dir)
@@ -95,6 +96,8 @@ class PluginRegistry:
 
         for filename in os.listdir(self.plugins_dir):
             if filename.endswith('.py') and not filename.startswith('__'):
+                total_found += 1
+
                 filepath = os.path.join(self.plugins_dir, filename)
                 spec = importlib.util.spec_from_file_location(filename[:-3], filepath)
                 module = importlib.util.module_from_spec(spec)
@@ -111,12 +114,12 @@ class PluginRegistry:
                         continue
 
                     plugin = {
-                        'name': filename,
-                        'conditions': conditions,
+                        'name': manifest.get('name', filename),
                         'cooldown': manifest.get('cooldown', self.default_cooldown),
+                        'conditions': conditions,
                         'execute': module.execute,
                     }
                     plugins.append(plugin)
 
-        Logger.info(f'Found plugins: {len(plugins)}')
+        Logger.info(f'Loaded plugins: {len(plugins)}/{total_found}')
         return plugins

@@ -12,6 +12,8 @@ import pyautogui
 from utils.system import OS
 
 MANIFEST = {
+    'name': 'System Swipe Right',
+    'description': 'Triggers a rightward system action.',
     'enabled': True,
     'conditions': [
         {

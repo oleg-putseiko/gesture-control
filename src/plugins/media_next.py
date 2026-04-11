@@ -15,6 +15,8 @@ if OS != 'Linux':
     keyboard = Controller()
 
 MANIFEST = {
+    'name': 'Media Next',
+    'description': 'Skips to the next media.',
     'enabled': True,
     'conditions': [
         {

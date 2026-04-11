@@ -12,6 +12,8 @@ import pyautogui
 from utils.system import OS
 
 MANIFEST = {
+    'name': 'System Swipe Up',
+    'description': 'Triggers a downward system action.',
     'enabled': True,
     'conditions': [
         {

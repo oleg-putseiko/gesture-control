@@ -16,6 +16,8 @@ if OS == 'Windows':
     from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
 
 MANIFEST = {
+    'name': 'Volume Control',
+    'description': 'Adjusts the system audio volume.',
     'enabled': True,
     'cooldown': 0,
     'conditions': [
