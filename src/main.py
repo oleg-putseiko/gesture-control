@@ -79,7 +79,9 @@ def match_condition(condition, hands):
         hand = hands[side]
 
         if not hand['state']:
-            return False
+            if 'posture' in cond or 'last_posture' in cond:
+                return False
+            continue
 
         if 'posture' in cond and cond['posture'] != hand['posture']:
             return False
