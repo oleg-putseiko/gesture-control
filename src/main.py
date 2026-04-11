@@ -1,13 +1,12 @@
-import importlib.util
-import os
-import time
-
 import cv2
 from dotenv import load_dotenv
-from pynput.keyboard import Controller
 
+from plugin_registry import PluginRegistry
 from tracker import HandTracker
 from utils.env import Env
+from utils.logger import Logger
+from utils.posture import Posture
+from utils.system import OS
 
 load_dotenv()
 
@@ -17,139 +16,17 @@ WINDOW_SCALE = Env.float('WINDOW_SCALE', 0.5)
 HAND_SIDES = ['left', 'right']
 DEFAULT_COOLDOWN = Env.float('DEFAULT_COOLDOWN_TIME', 0.8)
 
-keyboard = Controller()
-
-
-def get_posture(state):
-    ext = state['extended_fingers']
-    pinch = state['pinched_with_thumb']
-    mov = state['movement']
-
-    if len(ext) == 0:
-        return 'FIST'
-
-    if len(ext) == 2 and 'THUMB' in ext and 'INDEX' in ext:
-        return 'L_SHAPE'
-
-    if len(ext) >= 3 and not pinch:
-        if mov == 'LEFT':
-            return 'SWIPE_LEFT'
-        elif mov == 'RIGHT':
-            return 'SWIPE_RIGHT'
-        elif mov == 'UP':
-            return 'SWIPE_UP'
-        elif mov == 'DOWN':
-            return 'SWIPE_DOWN'
-        elif len(ext) >= 4:
-            return 'PALM'
-
-    return None
-
-
-def load_plugins(dirname='src/plugins'):
-    plugins = []
-
-    if not os.path.exists(dirname):
-        os.makedirs(dirname)
-        return plugins
-
-    for filename in os.listdir(dirname):
-        if filename.endswith('.py') and not filename.startswith('__'):
-            filepath = os.path.join(dirname, filename)
-            spec = importlib.util.spec_from_file_location(filename[:-3], filepath)
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-
-            if hasattr(module, 'CONDITIONS') and hasattr(module, 'execute'):
-                plugin = {
-                    'name': filename,
-                    'conditions': module.CONDITIONS,
-                    'execute': module.execute,
-                    'cooldown': getattr(module, 'COOLDOWN', None),
-                }
-                plugins.append(plugin)
-
-    print(f'Found plugins: {len(plugins)}')
-    return plugins
-
-
-def match_condition(condition, hands):
-    for side_hand_key, cond in condition.items():
-        side = side_hand_key.replace('_hand', '')
-        hand = hands[side]
-
-        if not hand['state']:
-            if 'posture' in cond or 'last_posture' in cond:
-                return False
-            continue
-
-        if 'posture' in cond and cond['posture'] != hand['posture']:
-            return False
-
-        if 'last_posture' in cond and cond['last_posture'] != hand['last_posture']:
-            return False
-
-        if 'forbidden_posture' in cond and cond['forbidden_posture'] == hand['posture']:
-            return False
-
-    return True
-
-
-def execute_action(hands, context, settings, frame):
-    current_time = time.time()
-    matched_plugins = []
-    sides_to_cooldown = set()
-
-    for plugin in settings['plugins']:
-        cooldown = plugin['cooldown'] if plugin['cooldown'] is not None else settings['cooldown']
-        should_cooldown = cooldown is not None and cooldown > 0
-
-        for condition in plugin['conditions']:
-            active_sides = []
-
-            for side_hand_key, cond in condition.items():
-                if 'posture' in cond or 'last_posture' in cond:
-                    active_sides.append(side_hand_key.replace('_hand', ''))
-
-            if not active_sides:
-                continue
-
-            are_sides_cooled_down = True
-            if should_cooldown:
-                for side in active_sides:
-                    if current_time - hands[side]['last_action_time'] <= cooldown:
-                        are_sides_cooled_down = False
-                        break
-
-            if are_sides_cooled_down and match_condition(condition, hands):
-                matched_plugins.append(plugin)
-
-                if should_cooldown:
-                    sides_to_cooldown.update(active_sides)
-
-                break
-
-    for plugin in matched_plugins:
-        if cooldown is not None and cooldown > 0:
-            print(f'>> [EXECUTE] {plugin["name"]}')
-
-        plugin['execute'](hands, context, settings, frame)
-
-    for side in sides_to_cooldown:
-        hands[side]['last_action_time'] = current_time
-
 
 def main():
-    tracker = HandTracker()
-
-    settings = {
-        'cooldown': DEFAULT_COOLDOWN,
-        'plugins': load_plugins(),
-    }
 
     context = {
         'last_volume': 0,
+        'os': OS,
+        'logger': Logger,
     }
+
+    tracker = HandTracker()
+    registry = PluginRegistry(context=context, default_cooldown=DEFAULT_COOLDOWN)
 
     hands = {
         'left': {
@@ -182,9 +59,9 @@ def main():
         for state in states:
             side = state['side']
             hands[side]['state'] = state
-            hands[side]['posture'] = get_posture(state)
+            hands[side]['posture'] = Posture.detect(state)
 
-        execute_action(hands, context, settings, frame)
+        registry.execute(hands, context, frame)
 
         for side in HAND_SIDES:
             posture = hands[side]['posture']

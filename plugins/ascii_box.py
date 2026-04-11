@@ -1,16 +1,22 @@
 """
-Name: ASCII Box
-Description: Projects a desaturated ASCII filter with a dynamic bloom effect inside the resulting polygon.
-
-Detailed Plugin API description can be found in src/plugins/README.md
+Detailed Plugin API description can be found in plugins/README.md
 """
 
 import cv2
 import numpy as np
 
-COOLDOWN = 0
-
-CONDITIONS = [{'left_hand': {'posture': 'L_SHAPE'}, 'right_hand': {'posture': 'L_SHAPE'}}]
+MANIFEST = {
+    'name': 'ASCII Box',
+    'description': 'Projects a desaturated ASCII filter with a dynamic bloom effect inside the resulting polygon.',
+    'enabled': True,
+    'cooldown': 0,
+    'conditions': [
+        {
+            'left_hand': {'posture': 'L_SHAPE'},
+            'right_hand': {'posture': 'L_SHAPE'},
+        },
+    ],
+}
 
 BLOCK_SIZE = 24
 BLOOM_THRESHOLD = 255

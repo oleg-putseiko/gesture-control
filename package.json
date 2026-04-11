@@ -1,6 +1,6 @@
 {
   "name": "gesture-control",
-  "version": "1.0.0-canary.0",
+  "version": "1.0.0-canary.1",
   "private": true,
   "description": "A gesture control system using a webcam, built on MediaPipe and OpenCV.",
   "author": "Oleg Putseiko <oleg.putseiko@gmail.com> (https://github.com/oleg-putseiko)",
@@ -26,9 +26,10 @@
   "scripts": {
     "cleanup": "chmod +x ./scripts/* && bash ./scripts/cleanup.sh",
     "setup": "chmod +x ./scripts/* && bash ./scripts/setup.sh",
-    "start": "chmod +x ./scripts/* && bash ./scripts/start.sh",
+    "start": "bash ./scripts/start.sh",
     "format": "prettier -c .",
     "format:fix": "prettier -w .",
+    "plugin:list": "bash ./scripts/list-plugins.sh",
     "plugin:new": "hygen plugin new",
     "deps:audit": "npm audit --all"
   },
