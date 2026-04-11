@@ -1,6 +1,6 @@
 {
   "name": "gesture-control",
-  "version": "1.0.0-canary.0",
+  "version": "1.0.0-canary.3",
   "private": true,
   "description": "A gesture control system using a webcam, built on MediaPipe and OpenCV.",
   "author": "Oleg Putseiko <oleg.putseiko@gmail.com> (https://github.com/oleg-putseiko)",
@@ -26,11 +26,15 @@
   "scripts": {
     "cleanup": "chmod +x ./scripts/* && bash ./scripts/cleanup.sh",
     "setup": "chmod +x ./scripts/* && bash ./scripts/setup.sh",
-    "start": "chmod +x ./scripts/* && bash ./scripts/start.sh",
+    "start": "bash ./scripts/start.sh",
     "format": "prettier -c .",
     "format:fix": "prettier -w .",
+    "plugin:list": "bash ./scripts/list-plugins.sh",
     "plugin:new": "hygen plugin new",
-    "deps:audit": "npm audit --all"
+    "deps:js:audit": "npm audit --all",
+    "deps:py:pin": "pip freeze > requirements.txt",
+    "release": "standard-version",
+    "release:canary": "standard-version --prerelease canary"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
@@ -39,7 +43,8 @@
     "hygen": "^6.2.11",
     "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
-    "prettier-plugin-sh": "^0.18.0"
+    "prettier-plugin-sh": "^0.18.0",
+    "standard-version": "^9.5.0"
   },
   "volta": {
     "node": "24.14.1"

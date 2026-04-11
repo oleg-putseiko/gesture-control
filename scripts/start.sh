@@ -4,13 +4,13 @@ OS="$(uname -s)"
 
 case "${OS}" in
   Linux*)
-    source venv/bin/activate
+    source .venv/bin/activate
     ;;
   Darwin*)
-    source venv/bin/activate
+    source .venv/bin/activate
     ;;
   CYGWIN* | MINGW32* | MSYS* | MINGW*)
-    source venv/Scripts/activate
+    source .venv/Scripts/activate
     ;;
   *)
     echo "Unsupported OS: ${OS}"
