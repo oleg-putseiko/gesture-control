@@ -1,7 +1,4 @@
 """
-Name: Media Play/Pause
-Description: Toggles media playback between play and pause.
-
 Detailed Plugin API description can be found in src/plugins/README.md
 """
 

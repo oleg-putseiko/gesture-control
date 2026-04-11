@@ -1,7 +1,4 @@
 """
-Name: System Swipe Right
-Description: Triggers a rightward system action.
-
 Detailed Plugin API description can be found in src/plugins/README.md
 """
 

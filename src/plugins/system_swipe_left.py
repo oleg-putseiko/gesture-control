@@ -1,7 +1,4 @@
 """
-Name: System Swipe Left
-Description: Triggers a leftward system action.
-
 Detailed Plugin API description can be found in src/plugins/README.md
 """
 

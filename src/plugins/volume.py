@@ -1,7 +1,4 @@
 """
-Name: Volume Control
-Description: Adjusts the system audio volume.
-
 Detailed Plugin API description can be found in src/plugins/README.md
 """
 

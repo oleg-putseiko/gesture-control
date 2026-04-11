@@ -1,7 +1,4 @@
 """
-Name: System Swipe Up
-Description: Triggers a downward system action.
-
 Detailed Plugin API description can be found in src/plugins/README.md
 """
 

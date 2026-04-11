@@ -1,7 +1,4 @@
 """
-Name: ASCII Box
-Description: Projects a desaturated ASCII filter with a dynamic bloom effect inside the resulting polygon.
-
 Detailed Plugin API description can be found in src/plugins/README.md
 """
 

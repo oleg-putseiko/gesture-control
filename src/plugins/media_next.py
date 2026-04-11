@@ -1,7 +1,4 @@
 """
-Name: Media Next
-Description: Skips to the next media.
-
 Detailed Plugin API description can be found in src/plugins/README.md
 """
 

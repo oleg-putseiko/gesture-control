@@ -1,7 +1,4 @@
 """
-Name: Media Previous
-Description: Returns to the previous media.
-
 Detailed Plugin API description can be found in src/plugins/README.md
 """
 
