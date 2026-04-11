@@ -31,7 +31,8 @@
     "format:fix": "prettier -w .",
     "plugin:list": "bash ./scripts/list-plugins.sh",
     "plugin:new": "hygen plugin new",
-    "deps:audit": "npm audit --all"
+    "deps:js:audit": "npm audit --all",
+    "deps:py:pin": "pip freeze > requirements.txt"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",

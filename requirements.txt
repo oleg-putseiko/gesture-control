@@ -15,7 +15,7 @@ numpy==2.0.2
 opencv-contrib-python==4.13.0.92
 opencv-python==4.13.0.92
 packaging==26.0
-pillow==11.3.0
+pillow==12.2.0
 psutil==7.2.2
 PyAutoGUI==0.9.54
 pycaw==20251023
