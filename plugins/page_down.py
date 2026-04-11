@@ -7,8 +7,8 @@ import subprocess
 import pyautogui
 
 MANIFEST = {
-    'name': 'System Swipe Up',
-    'description': 'Triggers a downward system action.',
+    'name': 'Page Down',
+    'description': 'Presses the Page Down key.',
     'enabled': True,
     'conditions': [
         {

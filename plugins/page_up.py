@@ -7,17 +7,17 @@ import subprocess
 import pyautogui
 
 MANIFEST = {
-    'name': 'System Swipe Down',
-    'description': 'Triggers an upward system action.',
+    'name': 'Page Up',
+    'description': 'Presses the Page Up key.',
     'enabled': True,
     'conditions': [
         {
-            'left': {'forbidden_posture': 'FIST'},
-            'right': {'posture': 'SWIPE_DOWN'},
+            'left_hand': {'forbidden_posture': 'FIST'},
+            'right_hand': {'posture': 'SWIPE_DOWN'},
         },
         {
-            'left': {'posture': 'SWIPE_DOWN'},
-            'right': {'forbidden_posture': 'FIST'},
+            'left_hand': {'posture': 'SWIPE_DOWN'},
+            'right_hand': {'forbidden_posture': 'FIST'},
         },
     ],
 }
