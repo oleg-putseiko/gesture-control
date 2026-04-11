@@ -105,9 +105,41 @@ def init(context):
 
 ### `execute(hands, context, settings, frame)`
 
-The function called upon a successful condition match.
+The core function called every frame when your plugin's conditions are successfully met.
 
-- `hands`: dictionary of hand data (`hands['left']`, `hands['right']`).
-- `context`: global dictionary containing shared dependencies (e.g., `context['os']`, `context['logger']`, `context['last_volume']`).
-- `settings`: global engine settings payload.
-- `frame`: current OpenCV frame (can be modified directly to apply visual filters).
+#### 1. `hands` (dict)
+
+Contains the real-time tracking data and state for both hands.
+
+- `hands['left']` / `hands['right']` (dict):
+  - `posture` _(str | None)_: The recognized gesture (e.g., `'FIST'`, `'PALM'`).
+  - `last_posture` _(str | None)_: The gesture from the previous frame.
+  - `last_action_time` _(float)_: Timestamp of the last triggered action (used for cooldowns).
+  - **`state`** _(dict | None)_: Deep tracking data calculated by the engine:
+    - `side` _(str)_: `'left'` or `'right'`.
+    - `hand_size` _(float)_: Relative size of the hand in the frame.
+    - `extended_fingers` _(list[int])_: List of fingers currently extended (0-4).
+    - `pinched_with_thumb` _(list[int])_: List of fingers currently pinching with the thumb.
+    - `joined_fingers` _(list[list[int]])_: Groups of fingers that are touching each other (e.g., `[[2, 3]]` if middle and ring fingers are joined).
+    - `direction` _(str)_: Vector direction of the hand (e.g., `'UP'`, `'LEFT'`).
+    - `facing` _(str)_: Where the palm is facing (`'FRONT'`, `'BACK'`).
+    - `movement` _(dict)_: Velocity and direction vectors of the hand movement.
+    - `thumb_distances` _(dict)_: Raw distances between the thumb and other fingers.
+    - `landmarks` _(list)_: Raw 3D coordinates `[x, y, z]` for all 21 hand joints.
+      > **Reference:** See the [MediaPipe Hand Landmarks Map](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker#models) for joint index IDs (0-20).
+
+#### 2. `context` (dict)
+
+A global dependency container. Provides system utilities and persistent state.
+
+- `context['os']` _(str)_: `'Windows'`, `'Darwin'`, or `'Linux'`.
+- `context['logger']` _(class)_: Built-in logger. Use `context['logger'].action('TAG', 'Message')`.
+- _Custom State:_ Any data you store in `context` during `init()` is available here.
+
+#### 3. `settings` (dict)
+
+Global engine configuration (e.g., `debug_mode`, `camera_index`).
+
+#### 4. `frame` (numpy.ndarray)
+
+The raw OpenCV BGR image matrix. You can modify it to draw custom UI or apply visual filters.
