@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: 'Branch to release from'
+        required: true
+        default: 'canary'
+        type: choice
+        options:
+          - canary
+          - main
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ inputs.target_branch }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.14.1'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Git Identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Create Tag and Update Changelog
+        id: versioning
+        run: |
+          if [ "${{ inputs.target_branch }}" = "canary" ]; then
+            npm run release:canary
+          else
+            npm run release
+          fi
+          # Сохраняем имя тега для следующего шага
+          echo "tag=$(git describe --tags --abbrev=0)" >> $GITHUB_OUTPUT
+
+      - name: Push changes
+        run: git push --follow-tags origin ${{ inputs.target_branch }}
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Извлекаем последнюю секцию из CHANGELOG.md (только для текущей версии)
+          sed -n '1,/^## /p' CHANGELOG.md | sed '$d' > latest_changelog.txt
+
+          # Определяем флаг пре-релиза
+          PRERELEASE_FLAG=""
+          if [[ "${{ steps.versioning.outputs.tag }}" == *"canary"* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+
+          # Создаем релиз через GitHub CLI
+          gh release create ${{ steps.versioning.outputs.tag }} \
+            --title "${{ steps.versioning.outputs.tag }}" \
+            --notes-file latest_changelog.txt \
+            $PRERELEASE_FLAG

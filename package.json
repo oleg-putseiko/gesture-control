@@ -32,7 +32,9 @@
     "plugin:list": "bash ./scripts/list-plugins.sh",
     "plugin:new": "hygen plugin new",
     "deps:js:audit": "npm audit --all",
-    "deps:py:pin": "pip freeze > requirements.txt"
+    "deps:py:pin": "pip freeze > requirements.txt",
+    "release": "standard-version",
+    "release:canary": "standard-version --prerelease canary"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
@@ -41,7 +43,8 @@
     "hygen": "^6.2.11",
     "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
-    "prettier-plugin-sh": "^0.18.0"
+    "prettier-plugin-sh": "^0.18.0",
+    "standard-version": "^9.5.0"
   },
   "volta": {
     "node": "24.14.1"
