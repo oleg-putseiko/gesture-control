@@ -11,10 +11,10 @@ MANIFEST = {
     'conditions': [
         {
             'left_hand': {'posture': 'FIST'},
-            'right_hand': {'posture': 'SWIPE_RIGHT'},
+            'right_hand': {'posture': 'SWIPE_LEFT'},
         },
         {
-            'left_hand': {'posture': 'SWIPE_RIGHT'},
+            'left_hand': {'posture': 'SWIPE_LEFT'},
             'right_hand': {'posture': 'FIST'},
         },
     ],
