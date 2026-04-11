@@ -6,17 +6,17 @@ This directory contains gesture plugins. The main engine automatically loads all
 
 The system comes with a set of pre-configured basic plugins.
 
-| Plugin                 | Description                                                                                   | Default Gesture(s)                                  |
-| :--------------------- | :-------------------------------------------------------------------------------------------- | :-------------------------------------------------- |
-| **ASCII Box**          | Projects a desaturated ASCII filter with a dynamic bloom effect inside the resulting polygon. | Both hands: `L_SHAPE`                               |
-| **Media Next**         | Skips to the next media.                                                                      | `FIST` + Other hand: `SWIPE_LEFT`                   |
-| **Media Play/Pause**   | Toggles media playback between play and pause.                                                | `FIST` + Other hand: from `PALM` to `FIST`          |
-| **Media Previous**     | Returns to the previous media.                                                                | `FIST` + Other hand: `SWIPE_RIGHT`                  |
-| **System Swipe Down**  | Triggers an upward system action.                                                             | `SWIPE_DOWN` + Other hand: not `FIST`               |
-| **System Swipe Left**  | Triggers a rightward system action.                                                           | `SWIPE_LEFT` + Other hand: not `FIST`               |
-| **System Swipe Right** | Triggers a leftward system action.                                                            | `SWIPE_RIGHT` + Other hand: not `FIST`              |
-| **System Swipe Up**    | Triggers a downward system action.                                                            | `SWIPE_UP` + Other hand: not `FIST`                 |
-| **Volume Control**     | Adjusts the system audio volume based on finger distance.                                     | `FIST` + Distance between fingers on the other hand |
+| Plugin                | Description                                                                                   | Default Gesture(s)                                                 |
+| :-------------------- | :-------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
+| **ASCII Box**         | Projects a desaturated ASCII filter with a dynamic bloom effect inside the resulting polygon. | Both hands: `L_SHAPE`                                              |
+| **Arrow Left**        | Presses the left arrow key.                                                                   | `SWIPE_RIGHT` + Other hand: not `FIST`                             |
+| **Arrow Right**       | Presses the right arrow key.                                                                  | `SWIPE_LEFT` + Other hand: not `FIST`                              |
+| **Media Next**        | Skips to the next media.                                                                      | `FIST` + Other hand: `SWIPE_LEFT`                                  |
+| **Media Play/Pause**  | Toggles media playback between play and pause.                                                | `FIST` + Other hand: from `PALM` to `FIST`                         |
+| **Media Previous**    | Returns to the previous media.                                                                | `FIST` + Other hand: `SWIPE_RIGHT`                                 |
+| **System Swipe Down** | Triggers an upward system action.                                                             | `SWIPE_DOWN` + Other hand: not `FIST`                              |
+| **System Swipe Up**   | Triggers a downward system action.                                                            | `SWIPE_UP` + Other hand: not `FIST`                                |
+| **Volume Control**    | Adjusts the system audio volume based on finger distance.                                     | `FIST` + Distance between thumb and index finger on the other hand |
 
 _(Note: Exact gestures are defined in the `conditions` array of each plugin's `MANIFEST` and can be customized)._
 
@@ -58,18 +58,19 @@ The core configuration of your plugin. It replaces legacy individual variables.
 
 ```python
 MANIFEST = {
-    'name': 'System Swipe Down',
-    'description': 'Triggers an upward system action.',
+
+    'name': 'Arrow Left',
+    'description': 'Presses the left arrow key.',
     'enabled': True,
-    'cooldown': 0.8, # Optional. If omitted, the global timer is used. Set to 0 to trigger every frame.
+    'cooldown': 0.8, # Optional. If omitted, the default timer is used. Set to 0 to trigger every frame.
     'conditions': [
         {
-            'left': {'forbidden_posture': 'FIST'},
-            'right': {'posture': 'SWIPE_DOWN'},
+            'left_hand': {'forbidden_posture': 'FIST'},
+            'right_hand': {'posture': 'SWIPE_RIGHT'},
         },
         {
-            'left': {'posture': 'SWIPE_DOWN'},
-            'right': {'forbidden_posture': 'FIST'},
+            'left_hand': {'posture': 'SWIPE_RIGHT'},
+            'right_hand': {'forbidden_posture': 'FIST'},
         },
     ],
 }
