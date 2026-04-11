@@ -1,6 +1,6 @@
 #!/bin/bash
 
-MIN_PYTHON_VERSION='3.9.6'
+MIN_PYTHON_VERSION='3.12.13'
 
 RED='\033[0;31m'
 NC='\033[0m'

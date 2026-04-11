@@ -19,9 +19,9 @@ run_subtask "🐶" "Husky" \
 
 # --- Python dependencies ---
 
-INSTALL_PY_DEPS_CMD="(python3 -m venv venv || python -m venv venv) && \
-  ([ -f venv/bin/python ] && venv/bin/python -m pip install -r requirements.txt || \
-  venv/Scripts/python -m pip install -r requirements.txt)"
+INSTALL_PY_DEPS_CMD="(python3 -m venv .venv || python -m venv .venv) && \
+  ([ -f .venv/bin/python ] && .venv/bin/python -m pip install -r requirements.txt || \
+  .venv/Scripts/python -m pip install -r requirements.txt)"
 
 run_subtask "🐍" "Python dependencies" \
   "Installing" "Installed" "Failed to install" \

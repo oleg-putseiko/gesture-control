@@ -49,7 +49,7 @@ _(Executes `scripts/start.sh`)_
 
 ### 3. Cleanup
 
-To perform a full cleanup of the repository (removes `node_modules`, `venv`, logs, and cache files), run:
+To perform a full cleanup of the repository (removes `node_modules`, `.venv`, logs, and cache files), run:
 
 ```bash
 make cleanup

@@ -6,6 +6,7 @@ exclude = [
     ".vscode",
     "models",
     "venv",
+    ".venv",
     "__pycache__",
 ]
 
