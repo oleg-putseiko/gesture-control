@@ -23,8 +23,8 @@ MANIFEST = {
 
 def execute(hands, context, settings, frame):
     if OS == 'Darwin':
-        subprocess.run(['osascript', '-e', 'tell application "System Events" to key code 124 using control down'])
+        subprocess.run(['osascript', '-e', 'tell application "System Events" to key code 123 using control down'])
     elif OS == 'Windows':
-        pyautogui.hotkey('win', 'ctrl', 'right')
+        pyautogui.hotkey('win', 'ctrl', 'left')
     elif OS == 'Linux':
-        pyautogui.hotkey('ctrl', 'alt', 'right')
+        pyautogui.hotkey('ctrl', 'alt', 'left')

@@ -10,7 +10,7 @@ from utils.system import OS
 
 MANIFEST = {
     'name': 'System Swipe Left',
-    'description': 'Triggers a leftward system action.',
+    'description': 'Triggers a rightward system action.',
     'enabled': True,
     'conditions': [
         {
@@ -23,8 +23,8 @@ MANIFEST = {
 
 def execute(hands, context, settings, frame):
     if OS == 'Darwin':
-        subprocess.run(['osascript', '-e', 'tell application "System Events" to key code 123 using control down'])
+        subprocess.run(['osascript', '-e', 'tell application "System Events" to key code 124 using control down'])
     elif OS == 'Windows':
-        pyautogui.hotkey('win', 'ctrl', 'left')
+        pyautogui.hotkey('win', 'ctrl', 'right')
     elif OS == 'Linux':
-        pyautogui.hotkey('ctrl', 'alt', 'left')
+        pyautogui.hotkey('ctrl', 'alt', 'right')
