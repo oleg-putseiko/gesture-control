@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.0.0](https://github.com/oleg-putseiko/gesture-control/compare/v1.0.0-canary.3...v1.0.0) (2026-04-12)
+
+
+### 📝 Documentation
+
+* **security:** describe security policy ([491e7c7](https://github.com/oleg-putseiko/gesture-control/commit/491e7c79695426ca835745f982e8ba9f0fcf7085))
+
 ## 1.0.0-canary.2 (2026-04-11)
 
 
