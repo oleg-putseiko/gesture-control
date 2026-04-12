@@ -42,5 +42,5 @@ Refer to the SECURITY.md file in the root directory for instructions on private 
 📸 **Screenshots**
 <!-- If applicable, add screenshots to help explain your problem. -->
 
-💡 **Additional context**
+➕ **Additional context**
 <!--Add any other context about the problem here. Did you modify the .env file? Are you running a custom plugin? -->
